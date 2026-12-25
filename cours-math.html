@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours complet de mathématiques — Suites, séries, Fourier</title>
+<style>
+:root{--bg:#f4f7fb;--paper:#fff;--ink:#17233c;--muted:#5d6b82;--line:#dbe4ef;--blue:#2563eb;--blue-bg:#eaf2ff;--violet:#7c3aed;--violet-bg:#f3ecff;--green:#047857;--green-bg:#e9f9f1;--amber:#b45309;--amber-bg:#fff7e6;--teal:#0f766e;--teal-bg:#e8f8f6;--red:#b91c1c;--red-bg:#fef2f2;--shadow:0 10px 30px rgba(23,35,60,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));z-index:1000}
+.hero{background:linear-gradient(135deg,#172554 0%,#1e3a8a 55%,#0f766e 100%);color:#fff;padding:64px 24px 54px}
+.hero-inner{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.8;margin:0 0 12px}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.04em}
+.lead{font-size:1.15rem;max-width:780px;opacity:.92;margin:0 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.badge{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;background:#fff;color:#1e3a8a;font-weight:700;cursor:pointer}
+.btn.secondary{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:28px 24px 60px}
+.sidebar{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.sidebar h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+#toc-search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:12px;background:#f8fafc;color:var(--ink)}
+nav a{display:block;padding:6px 8px;border-radius:8px;color:var(--ink);font-size:.92rem}
+nav a:hover,nav a.active{background:var(--blue-bg);color:var(--blue);text-decoration:none}
+nav .chapter-link{font-weight:800;margin-top:8px}
+nav .sub-link{padding-left:20px;font-size:.86rem;color:var(--muted)}
+nav .hidden{display:none}
+#menu-toggle{display:none;width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;margin-bottom:10px;font-weight:700;color:var(--ink)}
+main{min-width:0}
+section{scroll-margin-top:24px;margin-bottom:34px}
+.chapter{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(20px,4vw,42px)}
+.chapter-header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.chapter-header .kicker{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+.chapter-header h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;margin:6px 0 10px;letter-spacing:-.025em}
+.chapter-header p{margin:0;color:var(--muted)}
+h3{font-size:1.35rem;line-height:1.25;margin:34px 0 12px;scroll-margin-top:24px}
+h4{font-size:1.05rem;margin:22px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+.card,.formula,.theorem,.example,.intuition,.warning,.note{padding:16px 18px;border-radius:12px;margin:16px 0;border:1px solid var(--line);background:#fff}
+.formula{background:var(--blue-bg);border-left:5px solid var(--blue)}
+.theorem{background:var(--violet-bg);border-left:5px solid var(--violet)}
+.example{background:var(--green-bg);border-left:5px solid var(--green)}
+.intuition{background:var(--teal-bg);border-left:5px solid var(--teal)}
+.warning{background:var(--amber-bg);border-left:5px solid var(--amber)}
+.note{background:#f8fafc;border-left:5px solid #94a3b8}
+.danger{background:var(--red-bg);border-left:5px solid var(--red)}
+.label{display:block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.formula .label{color:var(--blue)}.theorem .label{color:var(--violet)}.example .label{color:var(--green)}.intuition .label{color:var(--teal)}.warning .label{color:var(--amber)}
+.math-scroll{overflow-x:auto;padding-bottom:4px}
+mjx-container{max-width:100%}
+figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+svg{display:block;width:100%;height:auto;background:#fff;border-radius:10px}
+.axis{stroke:#64748b;stroke-width:1.5}
+.grid{stroke:#e2e8f0;stroke-width:1}
+.dash{stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:6 5}
+.curve{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.curve.green{stroke:var(--green)}.curve.violet{stroke:var(--violet)}.curve.orange{stroke:#ea580c}.curve.red{stroke:var(--red)}
+.svg-label{font:13px Inter,ui-sans-serif,system-ui,sans-serif;fill:#334155}
+.svg-small{font:11px Inter,ui-sans-serif,system-ui,sans-serif;fill:#64748b}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.controls input[type=range]{flex:1;min-width:180px;accent-color:var(--blue)}
+output{font-weight:800;color:var(--blue);min-width:70px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-size:.9rem}
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.memo-grid .card{margin:0}
+.footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:.9rem}
+.top-link{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow);font-weight:800}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:18px 14px 50px}.sidebar{position:relative;top:0;max-height:none}#menu-toggle{display:block}.sidebar nav{display:none}.sidebar.open nav{display:block}.hero{padding:44px 18px}.chapter{padding:20px 16px}}
+@media print{.sidebar,.actions,.top-link,#progress,.controls{display:none!important}.layout{display:block;padding:0}.hero{background:#fff;color:#000;padding:20px 0}.chapter{box-shadow:none;border:0;padding:12px 0}body{background:#fff}a{color:#000}.chapter-header{border-color:#999}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero">
+<div class="hero-inner">
+<p class="eyebrow">Programme de mathématiques · cours numérisé du 24 octobre 2013</p>
+<h1>Cours complet</h1>
+<p class="lead">Suites numériques, séries numériques, séries de Fourier et transformées de Fourier : intuition, définitions, démonstrations, formules et schémas.</p>
+<div class="badges"><span class="badge">44 pages sources</span><span class="badge">4 chapitres développés</span><span class="badge">LaTeX avec MathJax</span><span class="badge">SVG intégrés</span></div>
+<div class="actions"><a class="btn" href="#chapitre-1">Commencer le cours</a><button class="btn secondary" id="print-page" type="button">Imprimer / PDF</button></div>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<button id="menu-toggle" type="button" aria-expanded="false">Sommaire</button>
+<h2>Sommaire interactif</h2>
+<input id="toc-search" type="search" placeholder="Filtrer les sections…" aria-label="Filtrer le sommaire">
+<nav id="toc">
+<a class="chapter-link" href="#programme">Programme et lecture</a>
+<a class="chapter-link" href="#chapitre-1">I. Suites numériques</a>
+<a class="sub-link" href="#ch1-1">1.1 Définitions</a>
+<a class="sub-link" href="#ch1-2">1.2 Convergence</a>
+<a class="sub-link" href="#ch1-3">1.3 Suites monotones</a>
+<a class="sub-link" href="#ch1-4">1.4 Suites adjacentes</a>
+<a class="sub-link" href="#ch1-5">1.5 Suites récurrentes</a>
+<a class="sub-link" href="#ch1-6">1.6 Suites de fonctions</a>
+<a class="chapter-link" href="#chapitre-2">II. Séries numériques</a>
+<a class="sub-link" href="#ch2-1">2.1 Définitions</a>
+<a class="sub-link" href="#ch2-2">2.2 Condition nécessaire</a>
+<a class="sub-link" href="#ch2-3">2.3 Série géométrique</a>
+<a class="sub-link" href="#ch2-4">2.4 Série de Riemann</a>
+<a class="sub-link" href="#ch2-5">2.5 Comparaison</a>
+<a class="sub-link" href="#ch2-6">2.6 Équivalents</a>
+<a class="sub-link" href="#ch2-7">2.7 Cauchy et d’Alembert</a>
+<a class="sub-link" href="#ch2-8">2.8 Absolue et alternée</a>
+<a class="chapter-link" href="#chapitre-3">III. Séries de Fourier</a>
+<a class="sub-link" href="#ch3-1">3.1 Série trigonométrique</a>
+<a class="sub-link" href="#ch3-2">3.2 Convergence</a>
+<a class="sub-link" href="#ch3-3">3.3 Coefficients réels</a>
+<a class="sub-link" href="#ch3-4">3.4 Coefficients complexes</a>
+<a class="sub-link" href="#ch3-5">3.5 Développement et convergence</a>
+<a class="sub-link" href="#ch3-6">3.6 Parité</a>
+<a class="sub-link" href="#ch3-7">3.7 Bessel–Parseval</a>
+<a class="sub-link" href="#ch3-8">3.8 Translation et spectre</a>
+<a class="sub-link" href="#ch3-9">3.9 Signaux usuels</a>
+<a class="chapter-link" href="#chapitre-4">IV. Transformées de Fourier</a>
+<a class="sub-link" href="#ch4-1">4.1 Définition et linéarité</a>
+<a class="sub-link" href="#ch4-2">4.2 Changement d’échelle</a>
+<a class="sub-link" href="#ch4-3">4.3 Translation</a>
+<a class="sub-link" href="#ch4-4">4.4 Dérivation</a>
+<a class="sub-link" href="#ch4-5">4.5 Convolution</a>
+<a class="sub-link" href="#ch4-6">4.6 Impulsions et Dirac</a>
+<a class="sub-link" href="#ch4-7">4.7 Transformée inverse</a>
+<a class="chapter-link" href="#memo">Mémo des formules</a>
+<a class="chapter-link" href="#notes">Notes de transcription</a>
+</nav>
+</aside>
+<main>
+<section id="programme" class="chapter">
+<div class="chapter-header"><span class="kicker">Avant de commencer</span><h2>Programme et lecture du document</h2><p>Ce que le PDF annonce et ce qu’il développe réellement.</p></div>
+<div class="intuition"><span class="label">Intuition générale</span><p>Le cours suit une progression : d’abord étudier des suites terme à terme, puis additionner leurs termes, puis décomposer des signaux périodiques en harmoniques, et enfin analyser des signaux non périodiques par transformée de Fourier.</p></div>
+<ol>
+<li><strong>Les suites</strong> : chapitre I, pages 2 à 11.</li>
+<li><strong>Les séries numériques</strong> : chapitre II, pages 12 à 19.</li>
+<li><strong>Les séries entières</strong> : annoncées dans le programme, mais non développées dans les 44 pages du PDF.</li>
+<li><strong>Les séries de Fourier</strong> : chapitre III, pages 20 à 38.</li>
+<li><strong>Les transformées de Fourier</strong> : chapitre IV, pages 39 à 44.</li>
+<li><strong>Les transformées en <em>g</em> / Laplace</strong> : annoncées dans le programme, mais non développées dans ce PDF.</li>
+</ol>
+<div class="warning"><span class="label">Source numérisée</span><p>Le document est un manuscrit scanné. La notation a été restaurée en LaTeX standard ; les passages réellement ambigus sont signalés dans la section <a href="#notes">Notes de transcription</a>. Les chapitres annoncés mais absents du PDF ne sont pas inventés ici.</p></div>
+</section>
+
+<section id="chapitre-1" class="chapter">
+<div class="chapter-header"><span class="kicker">Chapitre I · pages 2–11</span><h2>Les suites numériques</h2><p>Convergence, monotonie, suites adjacentes, récurrences et suites de fonctions.</p></div>
+
+<h3 id="ch1-1">1.1 Définitions et généralités</h3>
+<div class="intuition"><span class="label">Intuition</span><p>Une suite est une liste ordonnée de nombres, ou un signal échantillonné : un indice <em>n</em>, une valeur <span>\(U_n\)</span>. On s’intéresse surtout au comportement des termes lorsque <span>\(n\to+\infty\)</span>.</p></div>
+<div class="formula"><span class="label">Définition</span><p>Une suite numérique est une fonction</p>\[U:\mathbb{N}\to\mathbb{R},\qquad n\longmapsto U(n)=U_n.\]On note <span>\((U_n)_{n\in\mathbb{N}}\)</span> la suite et <span>\(U_n\)</span> son terme général.</div>
+<p>Une suite peut aussi être définie par récurrence : on donne une valeur initiale et une relation entre termes successifs, par exemple</p>\[U_0\ \text{donné},\qquad U_{n+1}=f(U_n).\]
+<div class="example"><span class="label">Exemple du cours</span><p>Pour</p>\[U_n=\frac{2n-3}{n+1},\]on a <span>\(U_0=-3\)</span>, <span>\(U_1=-\frac12\)</span>, <span>\(U_2=\frac13\)</span>, et les termes se rapprochent de <span>\(2\)</span>.</div>
+
+<h3 id="ch1-2">1.2 Convergence et divergence</h3>
+<div class="intuition"><span class="label">Intuition</span><p>Une suite converge si ses termes finissent par rester arbitrairement proches d’un nombre réel <span>\(\ell\)</span>, sans jamais en sortir durablement.</p></div>
+<div class="theorem"><span class="label">Définition ε–N</span><p>La suite <span>\((U_n)\)</span> converge vers <span>\(\ell\in\mathbb{R}\)</span> si</p>\[\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\quad |U_n-\ell|\le\varepsilon.\]On écrit alors <span>\(\lim_{n\to+\infty}U_n=\ell\)</span>. La suite <strong>diverge</strong> lorsqu’elle n’admet pas de limite réelle.</div>
+<p><strong>Unicité de la limite.</strong> Supposons que la suite converge vers <span>\(\ell\)</span> et vers <span>\(\ell'\)</span>. Si <span>\(\ell\ne\ell'\)</span>, prenons <span>\(\varepsilon=|\ell-\ell'|/3\)</span>. Pour <span>\(n\)</span> assez grand, on aurait simultanément</p>\[|U_n-\ell|\le\varepsilon,\qquad |U_n-\ell'|\le\varepsilon,\]donc <span>\(|\ell-\ell'|\le2\varepsilon\)</span>, contradiction. Ainsi <span>\(\ell=\ell'\)</span>.
+<div class="example"><span class="label">Calcul étape par étape</span><p>Pour <span>\(U_n=\frac{2n-3}{n+1}\)</span>, on divise par <span>\(n\)</span> :</p>\[U_n=\frac{2-\frac3n}{1+\frac1n}\xrightarrow[n\to+\infty]{}\frac{2}{1}=2.\]Pour le second exemple du scan, <span>\(V_n=e^{1+1/n}\)</span>, la continuité de l’exponentielle donne\[\lim_{n\to+\infty}V_n=e^{1+0}=e.\]</div>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="conv-title">
+<title id="conv-title">Suite convergeant vers une limite avec une bande epsilon</title>
+<rect x="50" y="80" width="560" height="50" fill="#dbeafe" opacity=".75"/>
+<line x1="50" y1="220" x2="610" y2="220" class="axis"/><line x1="50" y1="20" x2="50" y2="220" class="axis"/>
+<line x1="50" y1="105" x2="610" y2="105" class="dash"/><line x1="50" y1="155" x2="610" y2="155" class="dash"/>
+<text x="56" y="98" class="svg-small">ℓ + ε</text><text x="56" y="172" class="svg-small">ℓ − ε</text><text x="560" y="145" class="svg-label">ℓ</text>
+<path id="conv-path" class="curve" d=""/><g id="conv-points" fill="#2563eb"></g>
+<text x="290" y="246" class="svg-label">rang n → ∞</text><text x="8" y="120" class="svg-label">Uₙ</text>
+</svg>
+<figcaption>La bande <span>\([\ell-\varepsilon;\ell+\varepsilon]\)</span> contient tous les termes à partir d’un certain rang.</figcaption>
+</figure>
+
+<h3 id="ch1-3">1.3 Suites monotones</h3>
+<div class="formula"><span class="label">Définitions</span><p><span>\((U_n)\)</span> est <strong>croissante</strong> si <span>\(U_{n+1}\ge U_n\)</span> pour tout <span>\(n\)</span>, et <strong>décroissante</strong> si <span>\(U_{n+1}\le U_n\)</span>. Elle est <strong>monotone</strong> si elle est croissante ou décroissante.</p></div>
+<div class="theorem"><span class="label">Théorème des suites monitorées</span><p>Toute suite <strong>croissante et majorée</strong> converge. Toute suite <strong>décroissante et minorée</strong> converge.</p></div>
+<div class="intuition"><span class="label">Preuve étape par étape — cas croissant</span><ol><li>Soit <span>\(\ell=\sup\{U_n\}\)</span>, qui existe car la suite est majorée.</li><li>Pour <span>\(\varepsilon>0\)</span>, par définition de la borne supérieure, il existe <span>\(N\)</span> tel que <span>\(U_N>\ell-\varepsilon\)</span>.</li><li>Pour <span>\(n\ge N\)</span>, la croissance donne <span>\(U_n\ge U_N\)</span>, et la majoration donne <span>\(U_n\le\ell\)</span>.</li><li>Donc <span>\(\ell-\varepsilon<U_n\le\ell\)</span>, soit <span>\(|U_n-\ell|\le\varepsilon\)</span> : la suite converge vers <span>\(\ell\)</span>.</li></ol></div>
+<div class="example"><span class="label">Exemple</span><p><span>\(U_n=1-\frac1n\)</span> est croissante pour <span>\(n\ge1\)</span> et majorée par <span>\(1\)</span>. Elle converge donc vers sa borne supérieure <span>\(1\)</span>.</p></div>
+
+<h3 id="ch1-4">1.4 Suites adjacentes</h3>
+<div class="theorem"><span class="label">Définition et propriété</span><p>Deux suites <span>\((U_n)\)</span> et <span>\((V_n)\)</span> sont <strong>adjacentes</strong> si l’une est croissante, l’autre décroissante, et si</p>\[\lim_{n\to+\infty}(V_n-U_n)=0.\]Deux suites adjacentes sont convergentes et convergent vers <strong>la même limite</strong>.</div>
+<div class="intuition"><span class="label">Idée de la démonstration</span><ol><li>La suite croissante est majorée et la suite décroissante est minorée dans la configuration standard des suites adjacentes.</li><li>Le théorème des suites monitorées leur assure deux limites <span>\(\ell_U\)</span> et <span>\(\ell_V\)</span>.</li><li>En passant à la limite dans <span>\(V_n-U_n\to0\)</span>, on obtient <span>\(\ell_V-\ell_U=0\)</span>.</li></ol></div>
+<div class="example"><span class="label">Exemple restauré du scan</span><p>Soit</p>\[U_n=1+\frac1{2!}+\frac1{3!}+\cdots+\frac1{n!},\qquad V_n=U_n+\frac1n.\]Alors\[U_{n+1}-U_n=\frac1{(n+1)!}>0,\]donc <span>\((U_n)\)</span> est croissante. De plus\[V_{n+1}-V_n=\frac1{(n+1)!}+\frac1{n+1}-\frac1n=\frac{n-n!}{n(n+1)!}<0\quad(n\ge3),\]donc <span>\((V_n)\)</span> est décroissante à partir d’un certain rang. Enfin\[V_n-U_n=\frac1n\to0.\]Les deux suites sont adjacentes et ont donc la même limite.</div>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-labelledby="adj-title">
+<title id="adj-title">Deux suites adjacentes dont l’écart tend vers zéro</title>
+<line x1="50" y1="200" x2="610" y2="200" class="axis"/><line x1="50" y1="20" x2="50" y2="200" class="axis"/>
+<path id="adj-up" class="curve" d=""/><path id="adj-down" class="curve green" d=""/>
+<text x="500" y="60" class="svg-label">Vₙ décroissante</text><text x="500" y="190" class="svg-label">Uₙ croissante</text>
+<text x="280" y="228" class="svg-label">rang n → ∞</text>
+</svg>
+<figcaption>L’écart <span>\(V_n-U_n\)</span> se referme ; les deux courbes tendent vers la même limite.</figcaption>
+</figure>
+
+<h3 id="ch1-5">1.5 Suites récurrentes d’ordre 1</h3>
+<div class="theorem"><span class="label">Théorème de contraction</span><p>Soit <span>\(f:[a,b]\to\mathbb{R}\)</span> dérivable. Si</p>\[f([a,b])\subset[a,b]\quad\text{et}\quad \exists k<1,\ \forall x\in[a,b],\ |f'(x)|\le k,\]alors toute suite définie par <span>\(U_{n+1}=f(U_n)\)</span> converge. Sa limite <span>\(\ell\)</span> vérifie\[f(\ell)=\ell.\]</div>
+<div class="intuition"><span class="label">Intuition</span><p>La dérivée bornée par <span>\(k<1\)</span> contracte les distances : deux itérations successives se rapprochent. Le point d’arrivée est un <strong>point fixe</strong> de <span>\(f\)</span>.</p></div>
+<div class="example"><span class="label">Exemple complet du cours</span><p>Soit <span>\(U_0=1\)</span> et</p>\[U_{n+1}=\frac1{2+U_n},\qquad f(x)=\frac1{2+x}\ \text{sur }[0,1].\] <strong>Étape 1 — stabilité :</strong> <span>\(f\)</span> est décroissante et\[f([0,1])=\left[\frac13;\frac12\right]\subset[0,1].\] <strong>Étape 2 — contractance :</strong>\[|f'(x)|=\frac1{(2+x)^2}\le\frac14<1.\] <strong>Étape 3 — convergence :</strong> le théorème s’applique. <strong>Étape 4 — point fixe :</strong>\[\ell=\frac1{2+\ell}\iff \ell^2+2\ell-1=0\iff(\ell+1)^2=2.\]Les racines sont <span>\(-1+\sqrt2\)</span> et <span>\(-1-\sqrt2\)</span>. Comme les termes restent dans <span>\([0,1]\)</span>,\[\boxed{\lim_{n\to+\infty}U_n=\sqrt2-1}.\]</div>
+<figure>
+<svg viewBox="0 0 520 360" role="img" aria-labelledby="cobweb-title">
+<title id="cobweb-title">Toile d’araignée pour la suite récurrente</title>
+<rect x="50" y="30" width="420" height="300" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="50" y1="330" x2="470" y2="330" class="axis"/><line x1="50" y1="30" x2="50" y2="330" class="axis"/>
+<path id="cobweb-diagonal" class="dash" d=""/><path id="cobweb-curve" class="curve violet" d=""/><path id="cobweb-path" class="curve orange" d=""/>
+<text x="440" y="352" class="svg-label">x</text><text x="12" y="42" class="svg-label">y</text><text x="300" y="70" class="svg-small">y = x</text><text x="300" y="120" class="svg-small">y = 1/(2+x)</text>
+</svg>
+<figcaption>Les itérations de <span>\(U_{n+1}=1/(2+U_n)\)</span> depuis <span>\(U_0=1\)</span> se rapprochent du point fixe <span>\(\sqrt2-1\approx0{,}414\)</span>.</figcaption>
+</figure>
+
+<h3 id="ch1-6">1.6 Suites de fonctions : convergence simple et uniforme</h3>
+<p>Soit <span>\((f_n)\)</span> une suite de fonctions définies sur un intervalle <span>\(I\)</span>.</p>
+<div class="formula"><span class="label">Définitions</span><p>La suite converge <strong>simplement</strong> vers <span>\(f\)</span> si</p>\[\forall x\in I,\quad \lim_{n\to+\infty}f_n(x)=f(x).\]Elle converge <strong>uniformément</strong> vers <span>\(f\)</span> si\[\lim_{n\to+\infty}\left(\sup_{x\in I}|f_n(x)-f(x)|\right)=0.\]</div>
+<div class="intuition"><span class="label">Différence essentielle</span><p>La convergence simple fixe d’abord <span>\(x\)</span>, puis fait tendre <span>\(n\)</span>. La convergence uniforme impose une vitesse commune : le rang à partir duquel l’écart est petit ne dépend pas de <span>\(x\)</span>.</p></div>
+<div class="example"><span class="label">Exemple 1 — convergence uniforme</span><p>Sur <span>\([0,1]\)</span>, soit</p>\[f_n(x)=\frac{\sin(nx)}{n}.\]Comme <span>\(|\sin(nx)|\le1\)</span>,\[|f_n(x)|\le\frac1n\quad\Rightarrow\quad \sup_{x\in[0,1]}|f_n(x)|\le\frac1n\to0.\]La suite converge simplement et uniformément vers la fonction nulle.</div>
+<div class="example"><span class="label">Exemple 2 — convergence non uniforme</span><p>Sur <span>\([0,1]\)</span>, soit</p>\[f_n(x)=\frac{nx}{1+nx}.\]On a <span>\(f_n(0)=0\)</span> et, pour <span>\(x\ne0\)</span>,\[\lim_{n\to+\infty}\frac{nx}{1+nx}=1.\]La limite simple est donc\[f(x)=\begin{cases}0&amp;\text{si }x=0,\\1&amp;\text{si }x\in]0,1].\end{cases}\]Pour <span>\(x>0\)</span>,\[g_n(x)=|f_n(x)-f(x)|=\frac1{1+nx},\]tandis que <span>\(g_n(0)=0\)</span>. Sur <span>\()]0,1]\)</span>, <span>\(g_n\)</span> décroît de <span>\(1\)</span> vers <span>\(\frac1{1+n}\)</span>. Par conséquent\[\sup_{x\in[0,1]}g_n(x)=1\not\to0.\]La convergence n’est donc <strong>pas uniforme</strong>.</div>
+<div class="theorem"><span class="label">Continuité</span><p>Si les <span>\(f_n\)</span> sont continues et convergent <strong>uniformément</strong> vers <span>\(f\)</span>, alors <span>\(f\)</span> est continue. L’exemple <span>\(nx/(1+nx)\)</span> montre que cette conclusion peut être fausse sans convergence uniforme : chaque <span>\(f_n\)</span> est continue, mais <span>\(f\)</span> est discontinue en <span>\(0\)</span>.</p></div>
+<div class="theorem"><span class="label">Dérivation et intégration</span><p>Si les <span>\(f_n\)</span> sont dérivables, si leurs dérivées <span>\(f_n'\)</span> sont continues et convergent uniformément vers <span>\(g\)</span>, et si <span>\((f_n)\)</span> converge simplement vers <span>\(f\)</span>, alors <span>\(f\)</span> est dérivable et <span>\(f'=g\)</span>.</p><p>Si les <span>\(f_n\)</span> sont continues sur <span>\([a,b]\)</span> et convergent uniformément vers <span>\(f\)</span>, alors</p>\[\lim_{n\to+\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.\]</div>
+<div class="warning"><span class="label">Remarque du cours</span><p>La convergence uniforme entraîne la convergence simple, mais la réciproque est fausse.</p></div>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="uniform-title">
+<title id="uniform-title">Convergence uniforme de sin(nx)/n</title>
+<line x1="50" y1="125" x2="610" y2="125" class="axis"/><line x1="50" y1="20" x2="50" y2="230" class="axis"/>
+<g id="uniform-paths"></g><text x="520" y="240" class="svg-label">x ∈ [0,1]</text><text x="12" y="35" class="svg-label">fₙ(x)</text>
+</svg>
+<figcaption>Les amplitudes de <span>\(\sin(nx)/n\)</span> sont dominées par <span>\(1/n\)</span> : la convergence vers zéro est uniforme.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="nonuniform-title">
+<title id="nonuniform-title">Convergence non uniforme de nx/(1+nx)</title>
+<line x1="50" y1="220" x2="610" y2="220" class="axis"/><line x1="50" y1="20" x2="50" y2="220" class="axis"/>
+<path d="M 50 45 L 610 45" class="dash"/><g id="nonuniform-paths"></g>
+<text x="500" y="38" class="svg-small">limite simple f</text><text x="520" y="240" class="svg-label">x ∈ [0,1]</text>
+</svg>
+<figcaption>Près de <span>\(x=0\)</span>, l’écart à la limite reste proche de <span>\(1\)</span> pour tout <span>\(n\)</span> : la convergence n’est pas uniforme.</figcaption>
+</figure>
+</section>
+<section id="chapitre-2" class="chapter">
+<div class="chapter-header"><span class="kicker">Chapitre II · pages 12–19</span><h2>Les séries numériques</h2><p>Sommes partielles, séries usuelles et critères de convergence.</p></div>
+
+<h3 id="ch2-1">2.1 Définitions et généralités</h3>
+<div class="intuition"><span class="label">Intuition</span><p>Une série est une accumulation infinie. On ne calcule pas directement une somme infinie : on calcule d’abord les sommes partielles, puis on étudie leur limite.</p></div>
+<div class="formula"><span class="label">Définitions</span><p>Soit <span>\((U_n)\)</span> une suite numérique. On pose</p>\[S_n=U_1+U_2+\cdots+U_n=\sum_{k=1}^{n}U_k.\]La suite <span>\((S_n)\)</span> est la suite des <strong>sommes partielles</strong>. Si elle converge vers <span>\(S\)</span>, la <strong>série numérique</strong>\[\sum_{n=1}^{+\infty}U_n\]est <strong>convergente</strong> et\[\sum_{n=1}^{+\infty}U_n=S=\lim_{n\to+\infty}S_n.\]Sinon, la série est <strong>divergente</strong>, même si son terme général et ses sommes partielles restent définis.</div>
+
+<h3 id="ch2-2">2.2 Condition nécessaire de convergence</h3>
+<div class="theorem"><span class="label">Théorème</span><p>Si la série <span>\(\sum U_n\)</span> converge, alors</p>\[\lim_{n\to+\infty}U_n=0.\]</div>
+<div class="intuition"><span class="label">Démonstration étape par étape</span><ol><li>Si <span>\(\sum U_n\)</span> converge vers <span>\(S\)</span>, alors <span>\(S_n\to S\)</span>.</li><li>La suite décalée vérifie aussi <span>\(S_{n-1}\to S\)</span>.</li><li>Or <span>\(U_n=S_n-S_{n-1}\)</span>.</li><li>Donc <span>\(\lim U_n=S-S=0\)</span>.</li></ol></div>
+<div class="warning"><span class="label">Réciproque fausse</span><p><span>\(U_n\to0\)</span> ne suffit pas. La série harmonique</p>\[\sum_{n=1}^{+\infty}\frac1n\]a bien <span>\(1/n\to0\)</span>, mais elle diverge, comme le montre l’étude de Riemann ci-dessous.</div>
+
+<h3 id="ch2-3">2.3 Série géométrique</h3>
+<div class="formula"><span class="label">Somme partielle</span><p>Pour <span>\(a\in\mathbb{R}\)</span> et <span>\(a\ne1\)</span>,</p>\[S_n=\sum_{k=0}^{n}a^k=1+a+a^2+\cdots+a^n=\frac{1-a^{n+1}}{1-a}.\]</div>
+<div class="intuition"><span class="label">Démonstration</span><p>On multiplie <span>\(S_n\)</span> par <span>\(a\)</span> :</p>\[aS_n=a+a^2+\cdots+a^{n+1}.\]En soustrayant, tous les termes intermédiaires s’annulent :\[S_n-aS_n=1-a^{n+1},\]d’où la formule.</div>
+<div class="theorem"><span class="label">Nature de la série géométrique</span><p>La série <span>\(\sum_{n=0}^{+\infty}a^n\)</span> est :</p><ul><li><strong>convergente</strong> si <span>\(|a|&lt;1\)</span>, et alors</li></ul>\[\boxed{\sum_{n=0}^{+\infty}a^n=\frac1{1-a}}.\]<ul><li><strong>divergente</strong> si <span>\(|a|\ge1\)</span>.</li></ul><p>En effet, si <span>\(|a|&lt;1\)</span>, alors <span>\(a^{n+1}\to0\)</span> et <span>\(S_n\to1/(1-a)\)</span>. Si <span>\(|a|&gt;1\)</span>, <span>\(|a^{n+1}|\to+\infty\)</span>. Le cas <span>\(a=1\)</span> donne <span>\(S_n=n+1\to+\infty\)</span>. Le cas <span>\(a=-1\)</span> donne des sommes partielles alternant entre <span>\(1\)</span> et <span>\(0\)</span>, donc sans limite.</p></div>
+<div class="controls"><label for="geo-a">Raison <span>\(a\)</span> :</label><input id="geo-a" type="range" min="-1.5" max="1.5" step="0.05" value="0.5"><output id="geo-value" for="geo-a">0,50</output></div>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="geo-title">
+<title id="geo-title">Sommes partielles d’une série géométrique</title>
+<line x1="50" y1="220" x2="610" y2="220" class="axis"/><line x1="50" y1="20" x2="50" y2="220" class="axis"/>
+<path id="geo-limit" class="dash" d=""/><path id="geo-path" class="curve" d=""/>
+<text x="530" y="245" class="svg-label">rang n</text><text x="10" y="35" class="svg-label">Sₙ</text>
+</svg>
+<figcaption>Déplacez le curseur pour changer <span>\(a\)</span>. La courbe représente <span>\(S_n=\sum_{k=0}^{n}a^k\)</span> ; la ligne pointillée est la limite lorsque <span>\(|a|&lt;1\)</span>.</figcaption>
+</figure>
+
+<h3 id="ch2-4">2.4 Série de Riemann</h3>
+<div class="theorem"><span class="label">Théorème de Riemann</span><p>Pour <span>\(\alpha\in\mathbb{R}\)</span>,</p>\[\boxed{\sum_{n=1}^{+\infty}\frac1{n^\alpha}\ \text{converge si et seulement si }\alpha&gt;1.}\]Elle diverge si <span>\(\alpha\le1\)</span>. Le cas <span>\(\alpha=1\)</span> est la série harmonique.</div>
+<div class="intuition"><span class="label">Idée de la preuve</span><p>Pour <span>\(\alpha&gt;0\)</span>, la fonction <span>\(f(x)=x^{-\alpha}\)</span> est positive et décroissante sur <span>\(\mathbb{R}_+^*\)</span>. On compare la série à l’intégrale de <span>\(f\)</span> : une aire finie à l’infini impose la convergence, une aire infinie impose la divergence.</p></div>
+<ol>
+<li><strong>Si <span>\(\alpha\le0\)</span> :</strong> le terme général <span>\(n^{-\alpha}\)</span> ne tend pas vers <span>\(0\)</span> ; il vaut <span>\(1\)</span> si <span>\(\alpha=0\)</span> et tend vers <span>\(+\infty\)</span> si <span>\(\alpha&lt;0\)</span>. La série diverge.</li>
+<li><strong>Si <span>\(\alpha=1\)</span> :</strong> par comparison avec l’intégrale,\[\int_1^{n+1}\frac{dx}{x}=\ln(n+1)\to+\infty.\]Les sommes partielles ne sont pas majorées : divergence.</li>
+<li><strong>Si <span>\(0&lt;\alpha&lt;1\)</span> :</strong>\[\int_1^n x^{-\alpha}\,dx=\frac{n^{1-\alpha}-1}{1-\alpha}\to+\infty.\]La série diverge également.</li>
+<li><strong>Si <span>\(\alpha&gt;1\)</span> :</strong>\[\int_1^{+\infty}x^{-\alpha}\,dx=\left[\frac{x^{1-\alpha}}{1-\alpha}\right]_1^{+\infty}=\frac1{\alpha-1}<+\infty.\]La série converge.</li>
+</ol>
+<div class="example"><span class="label">Conséquences</span><p>La série harmonique <span>\(\sum1/n\)</span> diverge, tandis que <span>\(\sum1/n^2\)</span> converge. Plus généralement, toute série de Riemann d’exposant strictement supérieur à <span>\(1\)</span> converge.</p></div>
+<div class="theorem"><span class="label">Critère intégral</span><p>Si <span>\(f:\mathbb{R}_+^*\to\mathbb{R}_+\)</span> est continue, positive et décroissante, alors <span>\(\sum_{n\ge1}f(n)\)</span> et <span>\(\int_1^{+\infty}f(x)\,dx\)</span> sont de même nature.</p></div>
+
+<h3 id="ch2-5">2.5 Théorème de comparaison</h3>
+<div class="theorem"><span class="label">Comparaison</span><p>Soient <span>\(\sum U_n\)</span> et <span>\(\sum V_n\)</span> deux séries à termes positifs ou strictement positifs. Si, à partir d’un certain rang,</p>\[0\le U_n\le V_n,\]alors :<ul><li>si <span>\(\sum V_n\)</span> converge, <span>\(\sum U_n\)</span> converge ;</li><li>si <span>\(\sum U_n\)</span> diverge, <span>\(\sum V_n\)</span> diverge.</li></ul></div>
+<div class="intuition"><span class="label">Preuve</span><p>Pour les sommes partielles, <span>\(0\le\sum_{k=1}^{n}U_k\le\sum_{k=1}^{n}V_k\)</span>. Si les sommes de <span>\(V\)</span> sont majorées par leur limite, celles de <span>\(U\)</span> le sont aussi : une suite croissante majorée converge. La seconde implication est la contraposée de la première.</p></div>
+
+<h3 id="ch2-6">2.6 Théorème de l’équivalent</h3>
+<div class="formula"><span class="label">Équivalence</span><p>Pour <span>\(U_n&gt;0\)</span> et <span>\(V_n&gt;0\)</span> à partir d’un certain rang, on dit que <span>\(U_n\)</span> et <span>\(V_n\)</span> sont équivalents en <span>\(+\infty\)</span>, noté</p>\[U_n\sim V_n\iff\lim_{n\to+\infty}\frac{U_n}{V_n}=1.\]</div>
+<div class="theorem"><span class="label">Théorème</span><p>Si <span>\(U_n\sim V_n\)</span>, alors les séries <span>\(\sum U_n\)</span> et <span>\(\sum V_n\)</span> sont de <strong>même nature</strong> : toutes deux convergent ou toutes deux divergent.</p></div>
+<div class="intuition"><span class="label">Idée de la preuve</span><p>Comme le quotient tend vers <span>\(1\)</span>, à partir d’un certain rang il est compris entre <span>\(1/2\)</span> et <span>\(2\)</span>. On a donc</p>\[\frac12V_n\le U_n\le2V_n,\]et le théorème de comparaison appliqué dans les deux sens donne la même nature.</div>
+<div class="example"><span class="label">Exemple du cours</span><p>On a</p>\[\lim_{n\to+\infty}\frac{\ln(1+1/n^2)}{1/n^2}=1,\]car <span>\(\ln(1+u)\sim u\) lorsque <span>\(u\to0\)</span>. Donc\[\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}.\]Or <span>\(\sum1/n^2\)</span> converge ; par équivalence,\[\boxed{\sum_{n=1}^{+\infty}\ln\left(1+\frac1{n^2}\right)\text{ converge}.}\]</div>
+
+<h3 id="ch2-7">2.7 Critères de Cauchy et de d’Alembert</h3>
+<div class="theorem"><span class="label">Critère de Cauchy — racine</span><p>Pour une série <span>\(\sum U_n\)</span> à termes positifs, posons</p>\[\ell=\limsup_{n\to+\infty}\sqrt[n]{U_n}.\]Si <span>\(\ell&lt;1\)</span>, la série converge. Si <span>\(\ell&gt;1\)</span>, elle diverge. Si <span>\(\ell=1\)</span>, le critère ne conclure pas.</div>
+<div class="theorem"><span class="label">Critère de d’Alembert — quotient</span><p>Pour une série <span>\(\sum U_n\)</span> à termes strictement positifs, posons</p>\[\ell=\lim_{n\to+\infty}\frac{U_{n+1}}{U_n}.\]Si <span>\(\ell&lt;1\)</span>, la série converge. Si <span>\(\ell&gt;1\)</span>, elle diverge. Si <span>\(\ell=1\)</span>, il faut changer de critère.</div>
+<div class="intuition"><span class="label">Esquisse des démonstrations</span><p><strong>Cauchy :</strong> si <span>\(\sqrt[n]{U_n}\le r&lt;1\)</span> à partir d’un certain rang, alors <span>\(U_n\le r^n\)</span> et la comparaison avec la série géométrique donne la convergence. Si <span>\(\sqrt[n]{U_n}&gt;1\)</span> une infinité de fois, alors <span>\(U_n&gt;1\)</span> une infinité de fois et le terme général ne tend pas vers zéro.</p><p><strong>d’Alembert :</strong> si <span>\(U_{n+1}/U_n\le r&lt;1\)</span> à partir d’un certain rang, alors <span>\(U_{n+p}\le r^pU_n\)</span> et la comparaison géométrique donne la convergence. Si le quotient est supérieur ou égal à <span>\(1\)</span> à partir d’un certain rang, les termes ne tendent pas vers zéro.</p></div>
+<div class="intuition"><span class="label">Règle pratique du cours</span><p>Si la limite du quotient ou de la racine existe, on compare simplement <span>\(\ell\)</span> à <span>\(1\)</span> : inférieur à <span>\(1\)</span> ⇒ convergence ; supérieur à <span>\(1\)</span> ⇒ divergence ; égal à <span>\(1\)</span> ⇒ étude complémentaire.</p></div>
+<div class="example"><span class="label">Exemple avec les factorielles</span><p>Pour <span>\(\sum 1/n!\)</span>,</p>\[\frac{U_{n+1}}{U_n}=\frac{1/(n+1)!}{1/n!}=\frac1{n+1}\to0&lt;1,\]donc la série converge. Le critère de Cauchy donne également <span>\(\sqrt[n]{1/n!}\to0\)</span>.</div>
+
+<h3 id="ch2-8">2.8 Convergence absolue et séries alternées</h3>
+<div class="formula"><span class="label">Convergence absolue</span><p>Une série <span>\(\sum U_n\)</span> à termes de signe quelconque est <strong>absolument convergente</strong> si</p>\[\sum_{n}|U_n|\ \text{converge}.\]</div>
+<div class="theorem"><span class="label">Propriété</span><p>Toute série absolument convergente est convergente. La réciproque est fausse.</p></div>
+<div class="note"><span class="label">Idée de la preuve</span><p>Si <span>\(\sum|U_n|\)</span> converge, les sommes partielles de <span>\(\sum U_n\)</span> forment une suite de Cauchy : pour <span>\(m&gt;n\)</span>, <span>\(|S_m-S_n|\le\sum_{k=n+1}^{m}|U_k|\)</span>, qui devient arbitrairement petit. La série converge donc.</p></div>
+<div class="formula"><span class="label">Série alternée</span><p>Une série est <strong>alternée</strong> si son terme général change alternativement de signe, par exemple</p>\[\sum_{n=1}^{+\infty}\frac{(-1)^n}{n}.\]</div>
+<div class="theorem"><span class="label">Théorème des séries alternées</span><p>Si <span>\(\sum U_n\)</span> est alternée et si</p>\[|U_{n+1}|\le|U_n|\quad\text{et}\quad \lim_{n\to+\infty}|U_n|=0,\]alors <span>\(\sum U_n\)</span> converge.</div>
+<div class="intuition"><span class="label">Démonstration étape par étape</span><ol><li>Les sommes partielles d’indice pair forment une suite croissante et celles d’indice impair une suite décroissante.</li><li>Leur écart est le terme général suivant, dont la valeur absolue tend vers zéro.</li><li>Les deux sous-suites convergent donc vers la même limite, et la série converge.</li></ol></div>
+<div class="example"><span class="label">Exemple</span><p>Pour <span>\(U_n=(-1)^n/n\)</span>, on a <span>\(|U_n|=1/n\)</span>, suite décroissante qui tend vers <span>\(0\)</span>. La série alternée harmonique converge donc, alors qu’elle n’est pas absolument convergente puisque <span>\(\sum1/n\)</span> diverge.</p></div>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-labelledby="alt-title">
+<title id="alt-title">Sommes partielles d’une série alternée</title>
+<line x1="50" y1="120" x2="610" y2="120" class="axis"/><line x1="50" y1="20" x2="50" y2="220" class="axis"/>
+<path id="alt-path" class="curve violet" d=""/><text x="520" y="230" class="svg-label">rang n</text><text x="10" y="35" class="svg-label">Sₙ</text>
+</svg>
+<figcaption>Les sommes partielles d’une série alternée convergent en oscillant autour de la limite.</figcaption>
+</figure>
+</section>
+
+<section id="chapitre-3" class="chapter">
+<div class="chapter-header"><span class="kicker">Chapitre III · pages 20–38</span><h2>Les séries de Fourier</h2><p>Décomposition d’un signal périodique en harmoniques, coefficients, énergie et spectre.</p></div>
+
+<h3 id="ch3-1">3.1 Série trigonométrique</h3>
+<div class="intuition"><span class="label">Intuition physique</span><p>Tout signal périodique peut être vu comme une addition de cosinus et de sinus de fréquences multiples : une composante continue, un fondamental et des harmoniques.</p></div>
+<div class="formula"><span class="label">Définition</span><p>Une <strong>série trigonométrique</strong> est de la forme</p>\[S(x)=a_0+\sum_{n=1}^{+\infty}\left(a_n\cos(n\omega x)+b_n\sin(n\omega x)\right),\qquad \omega&gt;0.\]On pose\[U_n(x)=a_n\cos(n\omega x)+b_n\sin(n\omega x).\]</div>
+<p>Pour <span>\(n\ge1\)</span>,</p>\[U_n\left(x+\frac{2\pi}{n\omega}\right)=U_n(x),\]donc <span>\(T_n=2\pi/(n\omega)\)</span> est une période de <span>\(U_n\)</span>. La somme globale est <span>\(T\)-périodique</span> avec\[\boxed{T=\frac{2\pi}{\omega}}.\]</div>
+
+<h3 id="ch3-2">3.2 Convergence d’une série trigonométrique</h3>
+<div class="theorem"><span class="label">Condition suffisante de convergence normale</span><p>Si</p>\[\sum_{n=1}^{+\infty}(|a_n|+|b_n|)&lt;+\infty,\]alors, puisque\[|U_n(x)|\le|a_n|+|b_n|,\]la série converge normalement, donc uniformément, sur <span>\(\mathbb{R}\)</span>.</div>
+<div class="note"><span class="label">Transcription</span><p>Le passage de convergence du scan est partiellement illisible. La condition ci-dessus est la forme standard de la convergence normale et elle est explicitée ici sans ambiguïté.</p></div>
+
+<h3 id="ch3-3">3.3 Calcul des coefficients réels par orthogonalité</h3>
+<p>Supposons</p>\[S(x)=a_0+\sum_{n=1}^{+\infty}U_n(x),\qquad T=\frac{2\pi}{\omega}.\]
+<h4>Calcul de <span>\(a_0\)</span></h4>
+<ol>
+<li>Intégrons sur un intervalle <span>\([\alpha,\alpha+T]\)</span> :</li>
+</ol>
+\[\int_\alpha^{\alpha+T}S(x)\,dx=a_0T+\sum_{n=1}^{+\infty}\int_\alpha^{\alpha+T}U_n(x)\,dx.\]
+<ol start="2">
+<li>Sur une période,\[\int_\alpha^{\alpha+T}\cos(n\omega x)\,dx=0,\qquad \int_\alpha^{\alpha+T}\sin(n\omega x)\,dx=0.\]</li>
+<li>Donc <span>\(\int_\alpha^{\alpha+T}S(x)\,dx=a_0T\)</span>, et</li>
+</ol>
+\[\boxed{a_0=\frac1T\int_\alpha^{\alpha+T}S(x)\,dx}.\]
+<h4>Calcul de <span>\(a_n\)</span> et <span>\(b_n\)</span></h4>
+<p>Multiplions <span>\(S(x)\)</span> par <span>\(\cos(p\omega x)\)</span>, puis par <span>\(\sin(p\omega x)\)</span>. Les formules de linéarisation</p>
+\[\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)],\]\[\sin A\sin B=\frac12[\cos(A-B)-\cos(A+B)],\]\[\sin A\cos B=\frac12[\sin(A+B)+\sin(A-B)]\]donnent les relations d’orthogonalité sur une période :
+<div class="table-wrap"><table><thead><tr><th>Intégrale sur une période</th><th>Résultat</th></tr></thead><tbody>
+<tr><td><span>\(\int \cos(n\omega x)\cos(p\omega x)\,dx\)</span></td><td><span>\(0\) si <span>\(n\ne p\)</span>, <span>\(T/2\) si <span>\(n=p\ge1\)</span></span></td></tr>
+<tr><td><span>\(\int \sin(n\omega x)\sin(p\omega x)\,dx\)</span></td><td><span>\(0\) si <span>\(n\ne p\)</span>, <span>\(T/2\) si <span>\(n=p\ge1\)</span></span></td></tr>
+<tr><td><span>\(\int \cos(n\omega x)\sin(p\omega x)\,dx\)</span></td><td><span>\(0\)</span></td></tr>
+</tbody></table></div>
+<p>Tous les termes de la somme s’annulent sauf celui d’indice <span>\(p\)</span>. Ainsi</p>
+<div class="formula"><span class="label">Coefficients de Fourier réels</span>\[\boxed{a_n=\frac2T\int_\alpha^{\alpha+T}S(x)\cos(n\omega x)\,dx\quad(n\ge1)}\]\[\boxed{b_n=\frac2T\int_\alpha^{\alpha+T}S(x)\sin(n\omega x)\,dx\quad(n\ge1)}\]\[\boxed{a_0=\frac1T\int_\alpha^{\alpha+T}S(x)\,dx}.\]</div>
+
+<h3 id="ch3-4">3.4 Coefficients complexes</h3>
+<div class="intuition"><span class="label">Intuition</span><p>Les exponentielles complexes <span>\(e^{jn\omega x}\)</span> regroupent cosinus et sinus. Cette écriture est plus compacte pour les signaux et les spectres.</p></div>
+<p>Les formules d’Euler donnent</p>
+\[\cos(n\omega x)=\frac{e^{jn\omega x}+e^{-jn\omega x}}2,\qquad \sin(n\omega x)=\frac{e^{jn\omega x}-e^{-jn\omega x}}{2j}.\]
+<p>On pose, pour <span>\(n\ge1\)</span>,</p>
+\[C_n=\frac{a_n-jb_n}{2},\qquad C_{-n}=\frac{a_n+jb_n}{2}=\overline{C_n}\quad\text{pour un signal réel},\qquad C_0=a_0.\]
+<p>Alors</p>
+\[U_n(x)=C_ne^{jn\omega x}+C_{-n}e^{-jn\omega x},\]et la série s’écrit
+<div class="formula"><span class="label">Forme complexe</span>\[\boxed{S(x)=\sum_{n=-\infty}^{+\infty}C_ne^{jn\omega x}}\]\[\boxed{C_n=\frac1T\int_\alpha^{\alpha+T}S(x)e^{-jn\omega x}\,dx}.\]</div>
+<p>On retrouve bien <span>\(a_0=C_0\)</span>, <span>\(a_n=C_n+C_{-n}\)</span> et <span>\(b_n=j(C_n-C_{-n})\)</span>.</p>
+
+<h3 id="ch3-5">3.5 Développement d’une fonction en série de Fourier</h3>
+<div class="formula"><span class="label">Coefficients d’une fonction <span>\(T\)-périodique</span></span><p>Si <span>\(f\)</span> est <span>\(T\)-périodique et <span>\(\omega=2\pi/T\)</span>,</p>\[a_0=\frac1T\int_\alpha^{\alpha+T}f(x)\,dx,\qquad a_n=\frac2T\int_\alpha^{\alpha+T}f(x)\cos(n\omega x)\,dx,\qquad b_n=\frac2T\int_\alpha^{\alpha+T}f(x)\sin(n\omega x)\,dx.\]</div>
+<div class="theorem"><span class="label">Théorème de convergence — Dirichlet</span><p>Supposons que <span>\(f\)</span> est continue sur <span>\([\alpha,\alpha+T]\)</span> sauf éventuellement en un nombre fini de points de discontinuité de première espèce, et qu’en chaque point elle admet une dérivée à gauche et une dérivée à droite. Alors sa série de Fourier converge vers</p>\[\boxed{\frac{f(x^+)+f(x^-)}2}.\]Si <span>\(f\)</span> est continue en <span>\(x\)</span>, cette limite est simplement <span>\(f(x)\)</span>.</div>
+<div class="intuition"><span class="label">Interprétation aux discontinuités</span><p>Aux sauts, la série ne choisit pas un côté : elle converge vers le <strong>milieu du saut</strong>.</p></div>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-labelledby="dirichlet-title">
+<title id="dirichlet-title">Convergence au milieu d’un saut de fonction</title>
+<line x1="50" y1="200" x2="610" y2="200" class="axis"/><line x1="50" y1="20" x2="50" y2="200" class="axis"/>
+<path d="M 70 60 L 300 60" class="curve"/><path d="M 340 160 L 570 160" class="curve"/><line x1="300" y1="60" x2="300" y2="160" class="dash"/><line x1="340" y1="60" x2="340" y2="160" class="dash"/>
+<circle cx="320" cy="110" r="6" fill="#7c3aed"/><text x="330" y="105" class="svg-label">milieu du saut</text><text x="270" y="45" class="svg-small">f(x⁻)</text><text x="350" y="180" class="svg-small">f(x⁺)</text>
+</svg>
+<figcaption>La série de Fourier converge vers <span>\((f(x^+)+f(x^-))/2\)</span> au point de discontinuité.</figcaption>
+</figure>
+<div class="example"><span class="label">Exercice du cours, corrigé</span><p>Soit <span>\(f\)</span> une fonction <span>\(2\)-périodique</span> définie sur une période par</p>\[f(x)=\begin{cases}1&amp;\text{si }x\in[0,1],\\0&amp;\text{si }x\in[1,2].\end{cases}\]Ici <span>\(T=2\)</span> et <span>\(\omega=\pi\)</span>.<p><strong>1. Constant :</strong></p>\[a_0=\frac12\int_0^2f(x)\,dx=\frac12.\] <strong>2. Coefficients <span>\(a_n\)</span> :</strong>\[a_n=\int_0^1\cos(n\pi x)\,dx=\left[\frac{\sin(n\pi x)}{n\pi}\right]_0^1=0.\] <strong>3. Coefficients <span>\(b_n\)</span> :</strong>\[b_n=\int_0^1\sin(n\pi x)\,dx=\frac{1-(-1)^n}{n\pi}.\]Donc <span>\(b_n=0\)</span> si <span>\(n\)</span> est pair et <span>\(b_n=2/(n\pi)\)</span> si <span>\(n\)</span> est impair. Ainsi\[f(x)=\frac12+\sum_{p=0}^{+\infty}\frac{2}{(2p+1)\pi}\sin((2p+1)\pi x).\] <strong>4. En <span>\(x=1/2\)</span> :</strong> la fonction est continue et vaut <span>\(1\)</span>, donc\[1=\frac12+\frac2\pi\sum_{p=0}^{+\infty}\frac{(-1)^p}{2p+1},\]ce qui redonne la série de Leibniz\[\boxed{\sum_{p=0}^{+\infty}\frac{(-1)^p}{2p+1}=\frac\pi4}.\]</div>
+
+<h3 id="ch3-6">3.6 Fonctions paires et impaires</h3>
+<div class="theorem"><span class="label">Parité</span><p>Pour une fonction <span>\(T\)-périodique développée en série de Fourier :</p><ul><li>si <span>\(f\)</span> est <strong>paire</strong>, alors <span>\(b_n=0\)</span> pour tout <span>\(n\)</span> : la série ne contient que des cosinus ;</li><li>si <span>\(f\)</span> est <strong>impaire</strong>, alors <span>\(a_n=0\)</span> pour tout <span>\(n\)</span>, y compris <span>\(a_0=0\)</span> : la série ne contient que des sinus.</li></ul></div>
+<p>En intégrant sur <span>\([-T/2,T/2]\)</span>, on obtient les formules simplifiées :</p>
+<div class="formula"><span class="label">Fonction paire</span>\[a_0=\frac2T\int_0^{T/2}f(x)\,dx,\qquad a_n=\frac4T\int_0^{T/2}f(x)\cos(n\omega x)\,dx,\qquad b_n=0.\]\[\text{Donc }f(x)=a_0+\sum_{n=1}^{+\infty}a_n\cos(n\omega x).\]</div>
+<div class="formula"><span class="label">Fonction impaire</span>\[a_n=0,\qquad b_n=\frac4T\int_0^{T/2}f(x)\sin(n\omega x)\,dx.\]\[\text{Donc }f(x)=\sum_{n=1}^{+\infty}b_n\sin(n\omega x).\]</div>
+<p>Ces simplifications viennent de la parité des produits : pour <span>\(f\)</span> paire, <span>\(f(x)\sin(n\omega x)\)</span> est impaire et son intégrale sur un intervalle symétrique est nulle ; pour <span>\(f\)</span> impaire, <span>\(f(x)\cos(n\omega x)\)</span> est impaire.</p>
+
+<h3 id="ch3-7">3.7 Égalité de Bessel–Parseval et énergie</h3>
+<div class="intuition"><span class="label">Intuition physique</span><p>L’énergie moyenne d’un signal périodique se décompose en énergie de la composante continue et en énergie de chaque harmonique. Les harmoniques ne se mélangent pas grâce à l’orthogonalité.</p></div>
+<div class="theorem"><span class="label">Formule de Parseval</span><p>Pour un signal réel <span>\(T\)-périodique de moyenne quadratique</span></p>\[E(f)=\frac1T\int_{-T/2}^{T/2}f^2(x)\,dx,\]on a\[\boxed{E(f)=a_0^2+\sum_{n=1}^{+\infty}\frac{a_n^2+b_n^2}{2}}.\]Equivalemment, en forme complexe,\[\boxed{E(f)=\sum_{n=-\infty}^{+\infty}|C_n|^2=|C_0|^2+2\sum_{n=1}^{+\infty}|C_n|^2}.\]</div>
+<div class="intuition"><span class="label">Esquisse de démonstration</span><ol><li>On développe <span>\(f^2\)</span> à l’aide de la série de Fourier.</li><li>On intègre terme à terme sur une période.</li><li>Les produits croisés de fréquences différentes s’annulent par orthogonalité.</li><li>Il reste <span>\(\int U_n^2=T(a_n^2+b_n^2)/2\)</span>, d’où la formule réelle.</li><li>La relation <span>\(|C_n|^2=(a_n^2+b_n^2)/4\)</span> pour <span>\(n\ge1\)</span> donne la forme complexe.</li></ol></div>
+<p><span>\(a_0\)</span> est la valeur moyenne, <span>\(U_1\)</span> le terme fondamental et les <span>\(U_n\)</span> les harmoniques d’ordre <span>\(n\)</span>. L’énergie totale est donc la somme de l’énergie moyenne et des énergies des harmoniques.</p>
+
+<h3 id="ch3-8">3.8 Translation et spectre de fréquence</h3>
+<p>Soit <span>\(f\)</span> une fonction <span>\(T\)-périodique</span> et</p>\[g(x)=f(x-x_0).\]
+<p>En posant <span>\(u=x-x_0\)</span> dans le coefficient complexe,</p>
+\[C_n(g)=\frac1T\int_{-T/2}^{T/2}f(x-x_0)e^{-jn\omega x}\,dx=e^{-jn\omega x_0}C_n(f).\]
+<div class="formula"><span class="label">Propriété de translation</span>\[\boxed{C_n(g)=e^{-jn\omega x_0}C_n(f)}\qquad\Rightarrow\qquad \boxed{|C_n(g)|=|C_n(f)|}.\]</div>
+<div class="intuition"><span class="label">Interprétation</span><p>Décaler un signal dans le temps change la <strong>phase</strong> de chaque coefficient, mais pas son <strong>module</strong>. Le spectre d’amplitudes reste donc identique.</p></div>
+<p>Le <strong>spectre de fréquence</strong> d’un signal périodique est la représentation en bâtons des modules <span>\(|C_n|\)</span>.</p>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="spectrum-title">
+<title id="spectrum-title">Spectre en bâtons d’un signal carré</title>
+<line x1="60" y1="210" x2="600" y2="210" class="axis"/><line x1="320" y1="20" x2="320" y2="220" class="axis"/>
+<g fill="#2563eb"><rect x="90" y="70" width="28" height="140" rx="4"/><rect x="220" y="117" width="28" height="93" rx="4"/><rect x="372" y="117" width="28" height="93" rx="4"/><rect x="502" y="148" width="28" height="62" rx="4"/></g>
+<g fill="#7c3aed"><rect x="142" y="70" width="28" height="140" rx="4"/><rect x="220" y="117" width="28" height="93" rx="4"/><rect x="424" y="117" width="28" height="93" rx="4"/><rect x="554" y="148" width="28" height="62" rx="4"/></g>
+<text x="90" y="232" class="svg-small">−5</text><text x="142" y="232" class="svg-small">−3</text><text x="220" y="232" class="svg-small">−1</text><text x="272" y="232" class="svg-small">1</text><text x="372" y="232" class="svg-small">3</text><text x="424" y="232" class="svg-small">5</text><text x="502" y="232" class="svg-small">7</text><text x="554" y="232" class="svg-small">9</text>
+<text x="70" y="55" class="svg-small">|Cₙ|</text><text x="250" y="35" class="svg-label">Harmoniques impaires seulement</text>
+</svg>
+<figcaption>Pour le signal carré, les harmoniques paires sont nulles et les modules décroissent comme <span>\(1/n\)</span>.</figcaption>
+</figure>
+
+<h3 id="ch3-9">3.9 Série de Fourier de quelques signaux usuels</h3>
+<h4>Signal triangulaire</h4>
+<p>Soit <span>\(f\)</span> une fonction <span>\(T\)-périodique</span> telle que <span>\(f(x)=|x|\)</span> sur <span>\([-T/2,T/2]\)</span>. Elle est paire : la série ne contient que des cosinus.</p>
+<ol>
+<li><strong>Valeur moyenne :</strong></li>
+</ol>
+\[a_0=\frac2T\int_0^{T/2}x\,dx=\frac2T\left[\frac{x^2}{2}\right]_0^{T/2}=\frac T4.\]
+<ol start="2">
+<li><strong>Coefficients :</strong> par intégration par parties,\[a_n=\frac4T\int_0^{T/2}x\cos(n\omega x)\,dx=\frac4T\left[\frac{x\sin(n\omega x)}{n\omega}+\frac{\cos(n\omega x)}{(n\omega)^2}\right]_0^{T/2}.\]Comme <span>\(\sin(n\pi)=0\)</span> et <span>\(\cos(n\pi)=(-1)^n\)</span>,\[a_n=\frac4{T(n\omega)^2}((-1)^n-1).\]Donc <span>\(a_n=0\)</span> si <span>\(n\)</span> est pair, et pour <span>\(n=2p+1\)</span>,\[a_{2p+1}=-\frac8{T(2p+1)^2\omega^2}.\]</li>
+</ol>
+<div class="formula"><span class="label">Développement du signal triangulaire</span>\[\boxed{f(x)=\frac T4-\frac8{T\omega^2}\sum_{p=0}^{+\infty}\frac{\cos((2p+1)\omega x)}{(2p+1)^2}}.\]Comme <span>\(\omega=2\pi/T\)</span>, on peut aussi écrire\[f(x)=\frac T4-\frac{2T}{\pi^2}\sum_{p=0}^{+\infty}\frac{\cos((2p+1)\omega x)}{(2p+1)^2}.\]</div>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-labelledby="triangle-title">
+<title id="triangle-title">Signal triangulaire périodique</title>
+<line x1="50" y1="190" x2="610" y2="190" class="axis"/><line x1="50" y1="20" x2="50" y2="190" class="axis"/>
+<path id="triangle-path" class="curve green" d=""/><text x="290" y="220" class="svg-label">x</text><text x="12" y="35" class="svg-label">f(x) = |x|</text>
+</svg>
+<figcaption>Signal triangulaire pair : sa série de Fourier est une série de cosinus.</figcaption>
+</figure>
+
+<h4>Signal carré ou créneau</h4>
+<p>Soit</p>
+\[f(x)=\begin{cases}1&amp;\text{si }x\in[0,T/2],\\-1&amp;\text{si }x\in[-T/2,0].\end{cases}\]
+<p>Cette fonction est impaire : seuls les <span>\(b_n\)</span> sont non nuls.</p>
+\[b_n=\frac4T\int_0^{T/2}\sin(n\omega x)\,dx=\frac4{Tn\omega}(1-(-1)^n).\]
+<p>Comme <span>\(T\omega=2\pi\)</span>, <span>\(b_n=0\)</span> pour <span>\(n\) pair</span> et <span>\(b_n=4/(n\pi)\)</span> pour <span>\(n\) impair</span>. Donc</p>
+<div class="formula"><span class="label">Développement du signal carré</span>\[\boxed{f(x)=\frac4\pi\sum_{p=0}^{+\infty}\frac{\sin((2p+1)\omega x)}{2p+1}}.\]</div>
+<div class="controls"><label for="fourier-terms">Nombre d’harmoniques impaires :</label><input id="fourier-terms" type="range" min="1" max="20" step="1" value="5"><output id="fourier-value" for="fourier-terms">5</output></div>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="fourier-demo-title">
+<title id="fourier-demo-title">Approximation interactive d’un signal carré par série de Fourier</title>
+<line x1="50" y1="130" x2="610" y2="130" class="axis"/><line x1="50" y1="20" x2="50" y2="240" class="axis"/>
+<line x1="50" y1="50" x2="610" y2="50" class="grid"/><line x1="50" y1="210" x2="610" y2="210" class="grid"/>
+<path d="M 50 50 L 330 50 L 330 210 L 610 210" class="dash"/><path id="fourier-approx" class="curve" d=""/>
+<text x="500" y="42" class="svg-small">signal idéal</text><text x="500" y="250" class="svg-label">x</text><text x="12" y="35" class="svg-label">amplitude</text>
+</svg>
+<figcaption>Déplacez le curseur : l’approximation de <span>\(4/\pi\sum\sin((2p+1)x)/(2p+1)\)</span> se rapproche du créneau, avec des oscillations de Gibbs près des sauts.</figcaption>
+</figure>
+
+<h4>Sinusoïde redressée</h4>
+<p>Soit</p>\[f(x)=|\sin(\omega_0x)|.\]
+<p>Sa période est <span>\(T=\pi/\omega_0\)</span>, donc la pulsation de la série est <span>\(\omega=2\omega_0\)</span>. La fonction étant paire, tous les <span>\(b_n\)</span> sont nuls. Sur une période, <span>\(f(x)=\sin(\omega_0x)\)</span>. Le calcul des coefficients complexes donne</p>
+\[C_0=\frac2\pi,\qquad C_n=\frac{2}{\pi(1-4n^2)}=-\frac{2}{\pi(4n^2-1)}\quad(n\ge1).\]
+<p>Comme <span>\(a_n=2C_n\)</span> pour <span>\(n\ge1\)</span>,</p>
+\[a_0=\frac2\pi,\qquad a_n=-\frac4{\pi(4n^2-1)},\qquad b_n=0.\]
+<div class="formula"><span class="label">Développement de la sinusoïde redressée</span>\[\boxed{|\sin(\omega_0x)|=\frac2\pi-\frac4\pi\sum_{n=1}^{+\infty}\frac{\cos(2n\omega_0x)}{4n^2-1}}.\]</div>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-labelledby="rectified-title">
+<title id="rectified-title">Sinusoïde redressée et sa valeur moyenne</title>
+<line x1="50" y1="190" x2="610" y2="190" class="axis"/><line x1="50" y1="20" x2="50" y2="190" class="axis"/>
+<path id="rectified-path" class="curve orange" d=""/><line x1="50" y1="94" x2="610" y2="94" class="dash"/><text x="520" y="84" class="svg-small">moyenne 2/π</text><text x="290" y="220" class="svg-label">x</text>
+</svg>
+<figcaption>La sinusoïde redressée est paire et <span>\(T\)-périodique avec <span>\(T=\pi/\omega_0\)</span> ; sa série ne contient que des cosinus pairs en <span>\(\omega_0x\)</span>.</figcaption>
+</figure>
+</section>
+<section id="chapitre-4" class="chapter">
+<div class="chapter-header"><span class="kicker">Chapitre IV · pages 39–44</span><h2>Les transformées de Fourier</h2><p>Analyse de signaux non périodiques, propriétés, convolution, distribution de Dirac et transformée inverse.</p></div>
+
+<h3 id="ch4-1">4.1 Définition et linéarité</h3>
+<div class="intuition"><span class="label">Intuition physique</span><p>Une transformée de Fourier décompose un signal non périodique en un continuum d’exponentielles complexes. La variable <span>\(\nu\)</span> est la fréquence ; <span>\(F(\nu)\)</span> décrit la contribution de chaque fréquence.</p></div>
+<div class="formula"><span class="label">Définition</span><p>Soit <span>\(f\)</span> une fonction continue par morceaux telle que</p>\[\int_{-\infty}^{+\infty}|f(x)|\,dx&lt;+\infty.\]Alors l’intégrale de Fourier\[F(\nu)=\int_{-\infty}^{+\infty}f(x)e^{-2j\pi\nu x}\,dx\]existe. On appelle <span>\(F\)</span> la <strong>transformée de Fourier</strong> de <span>\(f\)</span> et on note\[F=\mathcal F(f)\quad\text{ou}\quad F(\nu)=\mathcal F(f(x))(\nu).\]</div>
+<div class="theorem"><span class="label">Linéarité</span><p>Pour <span>\(\alpha,\beta\in\mathbb{C}\)</span>,</p>\[\boxed{\mathcal F(\alpha f+\beta g)=\alpha\mathcal F(f)+\beta\mathcal F(g)}.\]La preuve suit directement de la linéarité de l’intégrale.</div>
+
+<h3 id="ch4-2">4.2 Changement d’échelle</h3>
+<div class="theorem"><span class="label">Transformation de <span>\(x\mapsto f(ax)\)</span></span><p>Pour <span>\(a\ne0\)</span>,</p>\[\boxed{\mathcal F(f(ax))=\frac1{|a|}F\left(\frac{\nu}{a}\right)}.\]</div>
+<div class="intuition"><span class="label">Démonstration étape par étape</span><ol><li>On part de</li></ol>
+\[\mathcal F(f(ax))=\int_{-\infty}^{+\infty}f(ax)e^{-2j\pi\nu x}\,dx.\]
+<ol start="2">
+<li>On pose <span>\(t=ax\)</span>, donc <span>\(dt=a\,dx\)</span>.</li>
+<li>Si <span>\(a&gt;0\)</span>, les bornes restent <span>\(-\infty,+\infty\)</span> ; si <span>\(a&lt;0\)</span>, elles s’inversent.</li>
+<li>En tenant compte de l’inversion et du facteur d’échelle, on obtient toujours le facteur positif <span>\(1/|a|\)</span>.</li>
+<li>Il reste</li>
+</ol>
+\[\frac1{|a|}\int_{-\infty}^{+\infty}f(t)e^{-2j\pi(\nu/a)t}\,dt=\frac1{|a|}F\left(\frac\nu a\right).\]</div>
+<div class="intuition"><span class="label">Interprétation</span><p>Une compression dans le temps dilate le spectre et multiplie son amplitude par <span>\(1/|a|\)</span> ; une dilatation dans le temps compresse le spectre.</p></div>
+
+<h3 id="ch4-3">4.3 Translation</h3>
+<div class="theorem"><span class="label">Transformation de <span>\(x\mapsto f(x-x_0)\)</span></span><p>Pour <span>\(x_0\in\mathbb{R}\)</span>,</p>\[\boxed{\mathcal F(f(x-x_0))=e^{-2j\pi\nu x_0}F(\nu)}.\]</div>
+<div class="intuition"><span class="label">Démonstration étape par étape</span><ol><li>On pose <span>\(t=x-x_0\)</span>, donc <span>\(x=t+x_0\)</span> et <span>\(dx=dt\)</span>.</li><li>Alors</li></ol>
+\[\int_{-\infty}^{+\infty}f(x-x_0)e^{-2j\pi\nu x}\,dx=\int_{-\infty}^{+\infty}f(t)e^{-2j\pi\nu(t+x_0)}\,dt.\]
+<ol start="3"><li>On factorise le terme constant en <span>\(t\)</span> :</li></ol>
+\[e^{-2j\pi\nu x_0}\int_{-\infty}^{+\infty}f(t)e^{-2j\pi\nu t}\,dt=e^{-2j\pi\nu x_0}F(\nu).\]</div>
+<p>Le module de la transformée est inchangé ; seule la phase est modifiée par le décalage.</p>
+
+<h3 id="ch4-4">4.4 Transformée de la dérivée</h3>
+<div class="theorem"><span class="label">Dérivation</span><p>Si <span>\(f\)</span> est de classe <span>\(C^1\)</span>, si <span>\(f'\)</span> est intégrable et si le terme de bord s’annule, alors</p>\[\boxed{\mathcal F(f'(x))=2j\pi\nu F(\nu)}.\]</div>
+<div class="intuition"><span class="label">Démonstration par intégration par parties</span><ol><li>On part de</li></ol>
+\[\mathcal F(f')=\int_{-\infty}^{+\infty}f'(x)e^{-2j\pi\nu x}\,dx.\]
+<ol start="2"><li>On dérive le facteur exponentiel :</li></ol>
+\[\frac{d}{dx}e^{-2j\pi\nu x}=-2j\pi\nu e^{-2j\pi\nu x}.\]
+<ol start="3"><li>L’intégration par parties donne</li></ol>
+\[\left[f(x)e^{-2j\pi\nu x}\right]_{-\infty}^{+\infty}+2j\pi\nu\int_{-\infty}^{+\infty}f(x)e^{-2j\pi\nu x}\,dx.\]
+<ol start="4"><li>Le terme de bord est nul sous les hypothèses, donc</li></ol>
+\[\mathcal F(f')=2j\pi\nu F(\nu).\]</div>
+
+<h3 id="ch4-5">4.5 Produit de convolution</h3>
+<div class="formula"><span class="label">Définition</span><p>Le produit de convolution de <span>\(f\)</span> et <span>\(g\)</span> est</p>\[(f*g)(x)=\int_{-\infty}^{+\infty}f(t)g(x-t)\,dt.\]On a <span>\(f*g=g*f\)</span>.</div>
+<div class="theorem"><span class="label">Théorème de convolution</span><p>Sous les hypothèses de convergence appropriate,</p>\[\boxed{\mathcal F(f*g)=\mathcal F(f)\,\mathcal F(g)=F(\nu)G(\nu)}.\]La transformée de Fourier d’un produit de convolution est le <strong>produit algébrique</strong> des transformées.</div>
+<div class="note"><span class="label">Esquisse de la preuve</span><p>On injecte la définition de <span>\(f*g\)</span> dans l’intégrale de Fourier, puis on utilise</p>\[e^{-2j\pi\nu x}=e^{-2j\pi\nu t}e^{-2j\pi\nu(x-t)}.\]Les deux intégrales se séparent sous les hypothèses de convergence, et le changement de variable <span>\(u=x-t\)</span> fait apparaître <span>\(F(\nu)G(\nu)\)</span>.</div>
+<div class="intuition"><span class="label">Interprétation en système linéaire</span><p>Si <span>\(h\)</span> est la réponse impulsionnelle d’un système linéaire invariant, alors la sortie est <span>\(y=x*h\)</span>. Dans le domaine fréquentiel, <span>\(Y(\nu)=X(\nu)H(\nu)\)</span> : le système multiplie chaque composante fréquentielle par sa réponse <span>\(H(\nu)\)</span>.</p></div>
+<figure>
+<svg viewBox="0 0 640 180" role="img" aria-labelledby="convolution-title">
+<title id="convolution-title">Schéma d’un système linéaire avec convolution</title>
+<rect x="40" y="55" width="130" height="60" rx="10" fill="#eaf2ff" stroke="#2563eb"/><rect x="255" y="55" width="130" height="60" rx="10" fill="#f3ecff" stroke="#7c3aed"/><rect x="470" y="55" width="130" height="60" rx="10" fill="#e9f9f1" stroke="#047857"/>
+<line x1="170" y1="85" x2="245" y2="85" class="axis"/><path d="M 235 77 L 245 85 L 235 93" fill="none" stroke="#64748b" stroke-width="2"/><line x1="385" y1="85" x2="460" y2="85" class="axis"/><path d="M 450 77 L 460 85 L 450 93" fill="none" stroke="#64748b" stroke-width="2"/>
+<text x="70" y="80" class="svg-label">entrée x(t)</text><text x="275" y="80" class="svg-label">système h(t)</text><text x="490" y="80" class="svg-label">sortie y(t)</text><text x="250" y="150" class="svg-label">y = x * h  ⇔  Y(ν) = X(ν)H(ν)</text>
+</svg>
+<figcaption>La convolution dans le temps devient un produit dans le domaine de Fourier.</figcaption>
+</figure>
+
+<h3 id="ch4-6">4.6 Impulsions, sinc et distribution de Dirac</h3>
+<p>Considérons l’impulsion rectangulaire</p>
+\[f_T(x)=\begin{cases}\frac1T&amp;\text{si }|x|\le T/2,\\0&amp;\text{sinon}.\end{cases}\]
+<p>Elle est paire, donc</p>
+\[\mathcal F(f_T)=2\int_0^{T/2}\frac1T\cos(2\pi\nu x)\,dx=\frac2T\left[\frac{\sin(2\pi\nu x)}{2\pi\nu}\right]_0^{T/2}.\]
+<div class="formula"><span class="label">Transformée de l’impulsion</span>\[\boxed{F_T(\nu)=\frac{\sin(\pi\nu T)}{\pi\nu T}}.\]</div>
+<p>Cette fonction est appelée fonction <strong>sinc</strong>. Quand <span>\(T\to0\)</span>, l’impulsion devient de plus en plus étroite et de plus en plus haute, tout en gardant une aire égale à <span>\(1\)</span>. On obtient la <strong>distribution de Dirac</strong> <span>\(\delta\)</span>, qui n’est pas une fonction ordinaire, et</p>
+<div class="formula"><span class="label">Dirac</span>\[\boxed{\mathcal F(\delta)=1}.\]</div>
+<div class="warning"><span class="label">Correction de lecture du scan</span><p>La limite vers Dirac correspond à <span>\(T\to0\)</span>, pas à <span>\(T\to+\infty\)</span> : une impulsion de largeur infinie ne peut pas tendre vers une impulsion localisée en zéro.</p></div>
+<p>Pour une fonction paire et une fonction impaire, les formules se simplifient :</p>
+\[f\text{ paire}\Rightarrow \mathcal F(f)=2\int_0^{+\infty}f(x)\cos(2\pi\nu x)\,dx,\]\[f\text{ impaire}\Rightarrow \mathcal F(f)=-2j\int_0^{+\infty}f(x)\sin(2\pi\nu x)\,dx.\]
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="sinc-title">
+<title id="sinc-title">Transformées sinc pour différentes largeurs d’impulsion</title>
+<line x1="50" y1="125" x2="610" y2="125" class="axis"/><line x1="50" y1="20" x2="50" y2="230" class="axis"/>
+<g id="sinc-paths"></g><text x="520" y="240" class="svg-label">ν</text><text x="10" y="35" class="svg-label">F(ν)</text>
+</svg>
+<figcaption>Plus l’impulsion est étroite dans le temps, plus son spectre sinc s’élargit en fréquence.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-labelledby="dirac-title">
+<title id="dirac-title">Impulsions rectangulaires de largeur décroissante</title>
+<line x1="50" y1="200" x2="610" y2="200" class="axis"/><line x1="320" y1="20" x2="320" y2="210" class="axis"/>
+<g id="dirac-paths"></g><text x="520" y="228" class="svg-label">x</text><text x="330" y="35" class="svg-small">aire constante = 1</text>
+</svg>
+<figcaption>Lorsque <span>\(T\to0\)</span>, la largeur tend vers zéro, la hauteur <span>\(1/T\)</span> tend vers l’infini et la transformée tend vers <span>\(1\)</span>.</figcaption>
+</figure>
+
+<h3 id="ch4-7">4.7 Transformée de Fourier inverse</h3>
+<div class="theorem"><span class="label">Formule inverse</span><p>Si <span>\(f\)</span> est continue en <span>\(x\)</span>,</p>\[\boxed{f(x)=\int_{-\infty}^{+\infty}F(\nu)e^{2j\pi\nu x}\,d\nu}.\]Plus généralement, aux points de discontinuité de première espèce,\[\boxed{\frac{f(x^+)+f(x^-)}2=\int_{-\infty}^{+\infty}F(\nu)e^{2j\pi\nu x}\,d\nu}.\]</div>
+<div class="intuition"><span class="label">Dualité</span><p>Pour passer de <span>\(F\)</span> à <span>\(f\)</span>, on échange les rôles de <span>\(x\)</span> et <span>\(\nu\)</span> et on change le signe dans l’exponentielle. Les formules de parité deviennent</p>\[F\text{ paire}\Rightarrow f(x)=2\int_0^{+\infty}F(\nu)\cos(2\pi\nu x)\,d\nu,\]\[F\text{ impaire}\Rightarrow f(x)=2j\int_0^{+\infty}F(\nu)\sin(2\pi\nu x)\,d\nu.\]</div>
+</section>
+
+<section id="memo" class="chapter">
+<div class="chapter-header"><span class="kicker">Révision</span><h2>Mémo des formules à retenir</h2><p>Les résultats centraux du cours, sans remplacer les démonstrations ci-dessus.</p></div>
+<div class="memo-grid">
+<div class="card formula"><span class="label">Suites</span><p>Croissante + majorée ⇒ convergence.<br>Adjacent ⇒ même limite.<br>Point fixe : <span>\(U_{n+1}=f(U_n)\Rightarrow f(\ell)=\ell\)</span>.</p></div>
+<div class="card formula"><span class="label">Séries</span><p>Convergence ⇒ <span>\(U_n\to0\)</span>, réciproque fausse.<br>Géométrique : <span>\(\sum a^n=1/(1-a)\)</span> si <span>\(|a|&lt;1\)</span>.<br>Riemann : convergence si <span>\(\alpha&gt;1\)</span>.</p></div>
+<div class="card formula"><span class="label">Fourier réel</span><p><span>\(T=2\pi/\omega\)</span>.<br><span>\(a_0=\frac1T\int f\)</span>, <span>\(a_n=\frac2T\int f\cos(n\omega x)\)</span>, <span>\(b_n=\frac2T\int f\sin(n\omega x)\)</span>.</p></div>
+<div class="card formula"><span class="label">Fourier complexe</span><p><span>\(S(x)=\sum_{n\in\mathbb Z}C_ne^{jn\omega x}\)</span>.<br><span>\(C_n=\frac1T\int S(x)e^{-jn\omega x}dx\)</span>.<br>Parseval : <span>\(E=\sum|C_n|^2\)</span>.</p></div>
+<div class="card formula"><span class="label">Transformée</span><p><span>\(F(\nu)=\int f(x)e^{-2j\pi\nu x}dx\)</span>.<br>Échelle : <span>\(f(ax)\mapsto F(\nu/a)/|a|\)</span>.<br>Translation : <span>\(f(x-x_0)\mapsto e^{-2j\pi\nu x_0}F(\nu)\)</span>.</p></div>
+<div class="card formula"><span class="label">Opérateurs</span><p>Dérivée : <span>\(f'\mapsto2j\pi\nu F\)</span>.<br>Convolution : <span>\(f*g\mapsto FG\)</span>.<br>Dirac : <span>\(\delta\mapsto1\)</span>.</p></div>
+</div>
+<div class="warning"><span class="label">Pièges classiques</span><ul><li><span>\(U_n\to0\)</span> ne garantit pas la convergence d’une série.</li><li>La série de Riemann converge seulement pour <span>\(\alpha&gt;1\)</span>.</li><li>Convergence uniforme ⇒ convergence simple, mais pas réciproquement.</li><li>Aux discontinuités, Fourier converge vers le milieu du saut.</li><li>Le changement d’échelle produit le facteur <span>\(1/|a|\)</span>.</li><li>Dirac correspond à <span>\(T\to0\)</span> pour l’impulsion rectangulaire.</li></ul></div>
+</section>
+
+<section id="notes" class="chapter">
+<div class="chapter-header"><span class="kicker">Transparence sur la source</span><h2>Notes de transcription</h2><p>Points à vérifier sur le manuscrit original si une précision historique est nécessaire.</p></div>
+<ul>
+<li>Le PDF est un scan CamScanner de 44 pages ; certaines formules ont été reconnues avec des erreurs de symboles.</li>
+<li>La conclusion correcte de la série de Riemann est <strong>convergence pour <span>\(\alpha&gt;1\)</span>, divergence pour <span>\(\alpha\le1\)</span></strong>.</li>
+<li>La convention du cours est <span>\(S=a_0+\sum_{n\ge1}U_n\)</span> ; ainsi <span>\(a_0\)</span> est la valeur moyenne, sans facteur <span>\(1/2\)</span> supplémentaire.</li>
+<li>Pour la sinusoïde redressée, la valeur moyenne est <span>\(2/\pi\)</span> ; la constante <span>\(4/\pi\)</span> apparaît dans le coefficient des cosinus, pas dans le terme constant.</li>
+<li>La limite de l’impulsion rectangulaire vers Dirac est comprise lorsque <span>\(T\to0\)</span>.</li>
+<li>Les séries entières et les transformées de Laplace sont annoncées dans le programme de la page 1, mais leurs développements ne figurent pas dans les 44 pages transformées.</li>
+</ul>
+</section>
+</main>
+</div>
+<footer class="footer">Page autonome générée à partir du cours numérisé. MathJax est chargé depuis un CDN ; tous les styles, scripts et schémas SVG sont inclus dans ce fichier.</footer>
+<a class="top-link" href="#" aria-label="Retour en haut">↑</a>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const pathFrom=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');
+const setPath=(id,pts)=>{const el=$(id);if(el)el.setAttribute('d',pathFrom(pts));};
+const sample=(fn,x0,x1,count,map)=>{const pts=[];for(let i=0;i<=count;i++){const x=x0+(x1-x0)*i/count;pts.push(map(x,fn(x)));}return pts;};
+const colors=['#2563eb','#047857','#7c3aed','#ea580c','#b91c1c'];
+function text(svg,x,y,value,cls){const el=document.createElementNS('http://www.w3.org/2000/svg','text');el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('class',cls||'svg-small');el.textContent=value;svg.appendChild(el);}
+function initProgress(){const bar=$('progress');const update=()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?100*h.scrollTop/max:0)+'%';};window.addEventListener('scroll',update,{passive:true});update();}
+function initToc(){const toggle=$('menu-toggle'),sidebar=$('sidebar'),search=$('toc-search');toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('#toc a').forEach(a=>{a.classList.toggle('hidden',q&&!a.textContent.toLowerCase().includes(q));});});const links=[...document.querySelectorAll('#toc a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-15% 0px -70% 0px'});sections.forEach(s=>observer.observe(s));}}
+function initConvergence(){const map=(x,y)=>[50+560*x,220-200*y];setPath('conv-path',sample(x=>.5+.4*Math.exp(-4*x),0,1,100,map));const group=$('conv-points');for(let n=1;n<=8;n++){const x=n/8,y=.5+.4*Math.exp(-.7*n);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');const p=map(x,y);c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','4');group.appendChild(c);}}
+function initAdjacent(){const up=x=>[50+560*x,190-140*(1-Math.exp(-3*x))];const down=x=>[50+560*x,50+140*(1-Math.exp(-3*x))];setPath('adj-up',Array.from({length:101},(_,i)=>up(i/100)));setPath('adj-down',Array.from({length:101},(_,i)=>down(i/100)));}
+function initCobweb(){const X=x=>50+420*x,Y=y=>330-300*y;setPath('cobweb-diagonal',[[X(0),Y(0)],[X(1),Y(1)]]);setPath('cobweb-curve',sample(x=>1/(2+x),0,1,100,(x,y)=>[X(x),Y(y)]));const f=x=>1/(2+x);let x=1;let d='M '+X(x)+' '+Y(0);for(let i=0;i<14;i++){const y=f(x);d+=' L '+X(x)+' '+Y(y)+' L '+X(y)+' '+Y(y);x=y;}$('cobweb-path').setAttribute('d',d);}
+function initFunctionCharts(){const uniform=$('uniform-paths');[1,2,4,8].forEach((n,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','curve');p.setAttribute('stroke',colors[i]);p.setAttribute('d',pathFrom(sample(x=>Math.sin(n*x)/n,0,1,160,(x,y)=>[50+560*x,125-100*y])));uniform.appendChild(p);text(uniform,520,35+i*18,'n = '+n,'svg-small');});const non=$('nonuniform-paths');[1,2,5,10].forEach((n,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','curve');p.setAttribute('stroke',colors[i]);p.setAttribute('d',pathFrom(sample(x=>n*x/(1+n*x),0,1,160,(x,y)=>[50+560*x,220-175*y])));non.appendChild(p);});}
+function initGeometric(){const slider=$('geo-a'),out=$('geo-value');const update=()=>{const a=Number(slider.value);out.value=a.toFixed(2).replace('.',',');const N=18;const values=[];let s=1;for(let n=0;n<=N;n++){if(n>0)s+=Math.pow(a,n);values.push(s);}const yMax=Math.max(2,...values.map(v=>Math.abs(v)))*1.1;const map=(n,v)=>[50+560*n/N,220-190*v/yMax];setPath('geo-path',values.map((v,n)=>map(n,v)));const limit=Math.abs(a)<1?1/(1-a):null;if(limit!==null&&Math.abs(limit)<=yMax){setPath('geo-limit',[[50,map(0,limit)[1]],[610,map(0,limit)[1]]]);}else{$('geo-limit').setAttribute('d','');}};slider.addEventListener('input',update);update();}
+function initAlternating(){const vals=[];let s=0;for(let n=1;n<=30;n++){s+=(n%2?1:-1)/n;vals.push(s);}setPath('alt-path',vals.map((v,i)=>[50+560*i/(vals.length-1),120-90*v/1.1]));}
+function initSignals(){setPath('triangle-path',sample(x=>Math.abs(x),-Math.PI,Math.PI,200,(x,y)=>[50+560*(x+Math.PI)/(2*Math.PI),190-150*y/Math.PI]));setPath('rectified-path',sample(x=>Math.abs(Math.sin(x)),0,2*Math.PI,300,(x,y)=>[50+560*x/(2*Math.PI),190-150*y]));}
+function initFourierDemo(){const slider=$('fourier-terms'),out=$('fourier-value');const update=()=>{const N=Number(slider.value);out.value=String(N);const pts=[];for(let i=0;i<=700;i++){const x=2*Math.PI*i/700;let y=0;for(let p=0;p<N;p++){const k=2*p+1;y+=Math.sin(k*x)/k;}y*=4/Math.PI;pts.push([50+560*i/700,130-80*y]);}$('fourier-approx').setAttribute('d',pathFrom(pts));};slider.addEventListener('input',update);update();}
+function initSinc(){const group=$('sinc-paths');[1,.5,.25].forEach((T,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','curve');p.setAttribute('stroke',colors[i]);const pts=[];for(let j=0;j<=500;j++){const nu=-4+8*j/500;const z=Math.PI*nu*T;const v=Math.abs(z)<1e-8?1:Math.sin(z)/z;pts.push([50+560*(nu+4)/8,125-100*v]);}p.setAttribute('d',pathFrom(pts));group.appendChild(p);text(group,500,35+i*18,'T = '+T,'svg-small');});}
+function initDirac(){const group=$('dirac-paths');[1,.5,.25].forEach((T,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','curve');p.setAttribute('stroke',colors[i]);const w=T*55,h=180*T;const pts=[[320-w,200],[320-w,200-h],[320+w,200-h],[320+w,200]];p.setAttribute('d',pathFrom(pts));group.appendChild(p);text(group,450,45+i*18,'T = '+T,'svg-small');});}
+function init(){initProgress();initToc();initConvergence();initAdjacent();initCobweb();initFunctionCharts();initGeometric();initAlternating();initSignals();initFourierDemo();initSinc();initDirac();$('print-page').addEventListener('click',()=>window.print());}
+init();
+})();
+</script>
+</body>
+</html>
